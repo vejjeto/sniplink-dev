@@ -472,4 +472,53 @@ describe("SnipLink Dev — Core Domain & Integration Suite", () => {
     expect(TRANSLATIONS.es.nav.shortener).toBe("Acortador");
     expect(TRANSLATIONS.en.nav.shortener).toBe("Shortener");
   });
+
+  it("15. protects DELETE /api/links/cleanup with Bearer CRON_SECRET and prunes expired rate-limit buckets", async () => {
+    const { DELETE: cleanupHandler } = await import(
+      "@/app/api/links/cleanup/route"
+    );
+    const { getRateLimitBucketCount, pruneExpiredBuckets } = await import(
+      "@/lib/rate-limit"
+    );
+
+    const prevSecret = process.env.CRON_SECRET;
+    try {
+      process.env.CRON_SECRET = "";
+      resetEnvCache();
+      const disabledRes = await cleanupHandler(
+        new NextRequest("http://localhost:3001/api/links/cleanup", {
+          method: "DELETE",
+        }),
+      );
+      expect(disabledRes.status).toBe(503);
+
+      process.env.CRON_SECRET = "super-secret-cron-token";
+      resetEnvCache();
+      const unauthRes = await cleanupHandler(
+        new NextRequest("http://localhost:3001/api/links/cleanup", {
+          method: "DELETE",
+          headers: { authorization: "Bearer wrong-token" },
+        }),
+      );
+      expect(unauthRes.status).toBe(401);
+
+      const authRes = await cleanupHandler(
+        new NextRequest("http://localhost:3001/api/links/cleanup", {
+          method: "DELETE",
+          headers: { authorization: "Bearer super-secret-cron-token" },
+        }),
+      );
+      expect(authRes.status).toBe(200);
+    } finally {
+      process.env.CRON_SECRET = prevSecret ?? "";
+      resetEnvCache();
+    }
+
+    checkRateLimit("ip-old", 5, 1000, 1000);
+    checkRateLimit("ip-fresh", 5, 1000, 5000);
+    expect(getRateLimitBucketCount()).toBe(2);
+    const pruned = pruneExpiredBuckets(1000, 5500);
+    expect(pruned).toBe(1);
+    expect(getRateLimitBucketCount()).toBe(1);
+  });
 });

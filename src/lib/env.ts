@@ -18,6 +18,7 @@ const envSchema = z.object({
     z.string().url("WEBHOOK_URL must be a valid URL").optional(),
   ),
   WEBHOOK_SECRET: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
+  CRON_SECRET: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
   RATE_LIMIT_MAX: z.preprocess(
     emptyToUndefined,
     z.coerce.number().int().positive().max(10_000).optional(),
@@ -43,6 +44,7 @@ export function getEnv(
       NEXT_PUBLIC_APP_URL: source.NEXT_PUBLIC_APP_URL || undefined,
       WEBHOOK_URL: source.WEBHOOK_URL || undefined,
       WEBHOOK_SECRET: source.WEBHOOK_SECRET || undefined,
+      CRON_SECRET: source.CRON_SECRET || undefined,
       RATE_LIMIT_MAX: source.RATE_LIMIT_MAX
         ? Number.parseInt(source.RATE_LIMIT_MAX, 10) || 40
         : 40,
