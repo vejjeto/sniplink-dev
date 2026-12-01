@@ -51,12 +51,16 @@ Abre `http://localhost:3001` (o `/demo` para probar el acortador y las analític
 
 | Variable | Valor por defecto | Descripción |
 | --- | --- | --- |
-| `DATABASE_URL` | `file:./data/sniplink.db` | Ruta del archivo SQLite local o `:memory:` en tests |
-| `POSTGRES_URL` | *(opcional)* | Cadena de conexión PostgreSQL 17 (`docker-compose.yml`) |
+| `DATABASE_URL` | `file:./data/app.db` | Ruta del archivo SQLite WAL local o `:memory:` en tests (falla rápido si recibe `postgres://`) |
+| `CRON_SECRET` | *(requerido para cleanup)* | Token Bearer exigido por `DELETE /api/links/cleanup` |
 | `NEXT_PUBLIC_APP_URL` | `http://localhost:3001` | Origen canónico para enlaces cortos y servidor OpenAPI |
 | `WEBHOOK_URL` | *(opcional)* | URL destino para webhooks `link.created` firmados con HMAC-SHA256 |
 | `WEBHOOK_SECRET` | *(opcional)* | Secreto para firmar el header `X-Portfolio-Signature` |
 | `RATE_LIMIT_MAX` | `40` | Máximo de peticiones `POST /api/links` por IP cada 60s |
+
+### Despliegue y Persistencia
+
+Esta aplicación persiste en **`node:sqlite` en modo WAL** (`Dockerfile` multi-stage + `docker-compose.yml` con volumen persistente `/app/data`). Despliégala en un contenedor persistente (**Fly.io, Railway, Render** o VPS con `docker compose up --build`), no en serverless efímero como Vercel sin reemplazar antes la capa de almacenamiento por una BD gestionada.
 
 ---
 

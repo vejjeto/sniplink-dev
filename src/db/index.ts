@@ -60,8 +60,13 @@ CREATE TABLE IF NOT EXISTS api_keys (
 /** Resolve the SQLite database location from DATABASE_URL or default data/app.db. */
 export function resolveDbLocation(): string {
   const envUrl = process.env.DATABASE_URL?.trim();
-  if (!envUrl || envUrl.startsWith("postgres")) {
+  if (!envUrl) {
     return path.resolve(process.cwd(), "data/app.db");
+  }
+  if (/^postgres(?:ql)?:\/\//i.test(envUrl)) {
+    throw new Error(
+      "Unsupported DATABASE_URL protocol (postgres://). SnipLink Dev runs on node:sqlite WAL — pass a file:./data/app.db path or :memory: and deploy with a persistent volume.",
+    );
   }
   if (envUrl === ":memory:" || envUrl === "file::memory:") {
     return ":memory:";
