@@ -87,9 +87,13 @@ export function createSqliteConnection(location: string): {
   }
 
   const sqlite = new DatabaseSync(location);
-  sqlite.exec("PRAGMA foreign_keys = ON;");
+  sqlite.exec(
+    "PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA temp_store = MEMORY;",
+  );
   if (location !== ":memory:") {
-    sqlite.exec("PRAGMA journal_mode = WAL;");
+    sqlite.exec(
+      "PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -16000; PRAGMA journal_size_limit = 67108864;",
+    );
   }
 
   const db = drizzle(

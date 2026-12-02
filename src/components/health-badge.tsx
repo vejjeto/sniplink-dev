@@ -49,12 +49,12 @@ export function HealthBadge({
           isPending
             ? "bg-slate-400"
             : healthy
-              ? "bg-emerald-500"
+              ? "bg-emerald-500 status-live-dot text-emerald-500"
               : "bg-amber-500"
         }`}
         aria-hidden="true"
       />
-      <span>{label}</span>
+      <span className="tabular-nums">{label}</span>
     </span>
   );
 }

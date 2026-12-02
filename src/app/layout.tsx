@@ -4,9 +4,22 @@ import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "SnipLink Dev — Developer URL Shortener, TTL & Click Telemetry",
+  title: "SnipLink Dev — Acortador de URLs, QR y Telemetría de Clics",
   description:
-    "Zero-friction URL shortener with Base62 slugs, SSRF protection, HTTP 302 click analytics, 410 Gone TTL enforcement, and instant QR codes.",
+    "Acortador de enlaces para desarrolladores con slugs Base62, protección anti-SSRF, analíticas HTTP 302, expiración 410 Gone y códigos QR SVG/PNG.",
+  openGraph: {
+    title: "SnipLink Dev — Acortador de URLs, QR y Telemetría de Clics",
+    description:
+      "Acortador de enlaces para desarrolladores con slugs Base62, protección anti-SSRF, analíticas HTTP 302, expiración 410 Gone y códigos QR SVG/PNG.",
+    type: "website",
+    locale: "es_ES",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SnipLink Dev — Acortador de URLs, QR y Telemetría de Clics",
+    description:
+      "Acortador de enlaces para desarrolladores con slugs Base62, protección anti-SSRF, analíticas HTTP 302, expiración 410 Gone y códigos QR SVG/PNG.",
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("sniplink-theme")||localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`;
