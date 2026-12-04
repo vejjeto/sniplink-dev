@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sniplink-dev
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: sniplink-dev-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: DATABASE_URL
+        value: "file:/app/data/app.db"
