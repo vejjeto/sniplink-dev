@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/vejjeto/sniplink-dev/actions/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
 
+![Vista previa de SnipLink Dev en modo oscuro](./docs/preview.png)
+
 **Acortador de enlaces para desarrolladores sin fricción**, con slugs criptográficos Base62, vista previa OpenGraph protegida contra SSRF, telemetría de clics no bloqueante vía HTTP `302`, expiración determinista `410 Gone` por TTL/máximo de clics, API Keys SHA-256, errores RFC 7807 Problem Details y documentación OpenAPI 3.1.0.
 
 ## Qué hace este proyecto
